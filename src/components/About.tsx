@@ -11,46 +11,41 @@ function About() {
       <div className="about-content">
         <p className="section-kicker">Profile</p>
         <h2 className="heading">
-          Building reliable software across <span>full-stack, cloud, AI,</span>{" "}
-          and Microsoft ecosystems.
+          From requirements to <span>production support.</span>
         </h2>
         <p>
-          I design and ship production-grade applications where frontend
-          quality, backend correctness, secure access, and business workflows
-          all matter. My recent work spans healthcare SaaS, enterprise CRM,
-          subscription billing, analytics instrumentation, AI services, and
-          low-code automation.
+          At Evolvic, I work on clinical documentation and practice management.
+          One problem I tackled was how to recover a failed transcription
+          without asking a clinician to record the session again.
         </p>
         <p>
-          I am completing a Postgraduate Certificate in Mobile Application
-          Development at Fanshawe College with a 4.13 / 4.20 GPA and Dean's
-          Honour Roll recognition, backed by a Computer Science engineering
-          degree from L.J. Institute of Engineering & Technology with 8.10
-          CGPA.
+          At Eonian, the challenge was privacy. In 2024, I set up PrivateGPT so
+          staff could ask questions about internal documents without sending
+          them to an external AI service.
         </p>
       </div>
       <div className="about-proof">
         <div className="proof-card">
           <span>Current Role</span>
-          <strong>Full-Stack Developer at Evolvic</strong>
+          <strong>Software Engineer at Evolvic</strong>
           <p>Healthcare SaaS using React, TypeScript, FastAPI, PostgreSQL.</p>
         </div>
         <div className="proof-card">
           <span>Education</span>
           <strong>Fanshawe College | GPA 4.13 / 4.20</strong>
-          <p>Mobile Application Development, Co-op, Dean's Honour Roll.</p>
+          <p>
+            Mobile Application Development, completed April 2026, Dean's Honour
+            Roll.
+          </p>
         </div>
         <div className="proof-card">
           <span>Bachelor's Degree</span>
-          <strong>B.E. Computer Engineering | CGPA 8.10 / 10</strong>
+          <strong>B.E. Computer Engineering | CGPA 8.01 / 10</strong>
           <p>L.J. Institute of Engineering & Technology, India.</p>
         </div>
         <ul className="strength-list">
           {strengths.map((item) => (
-            <li key={item}>
-              <i className="bx bx-check"></i>
-              {item}
-            </li>
+            <li key={item}>{item}</li>
           ))}
         </ul>
       </div>
