@@ -1,17 +1,17 @@
 const roles = [
   {
     milestone: "03",
-    title: "Full-Stack Developer",
+    title: "Software Engineer",
     company: "Evolvic",
     location: "Montreal, Canada | Remote",
-    period: "Nov 2025 - Present",
+    period: "May 2026 - Present",
     summary:
-      "Developing Louna AI, a healthcare SaaS platform with secure access, AI processing, subscriptions, and cloud operations.",
+      "I joined Evolvic part-time in November 2025, continued through a co-op from January to April 2026 and became a permanent software engineer in May.",
     highlights: [
-      "Implemented RBAC across React, TypeScript, FastAPI, and PostgreSQL services.",
+      "Built scheduling and patient record features for Patient7 with React, TypeScript, FastAPI and PostgreSQL.",
       "Built Google and Microsoft OAuth flows with secure token handling.",
       "Integrated Stripe subscriptions, coupon logic, trial onboarding, GA4, GTM, and LinkedIn Insight Tag.",
-      "Managed AWS EC2, S3, RDS, Bedrock, Transcribe, Docker, and GitHub Actions pipelines.",
+      "Deployed services on AWS ECS Fargate and investigated production failures using CloudWatch.",
     ],
   },
   {
@@ -23,6 +23,7 @@ const roles = [
     summary:
       "Delivered enterprise CRM and automation systems for 500+ users across full-stack and Microsoft business platforms.",
     highlights: [
+      "Set up PrivateGPT on premises for a German client so staff could query internal documents locally.",
       "Built role-based CRM features with React, FastAPI, PostgreSQL, authentication, and authorization.",
       "Customized Dynamics 365 Sales modules including Leads, Opportunities, and security roles.",
       "Designed Power Apps, SharePoint lists/forms/permissions, Power Automate approval flows, and custom connectors.",
