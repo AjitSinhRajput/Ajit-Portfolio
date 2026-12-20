@@ -14,28 +14,24 @@ function Footer() {
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "auto" });
   };
 
   return (
     <footer className="footer">
       <div className="footer-text">
         <p>
-          Copyright &copy; {new Date().getFullYear()} Ajit Sinh Rajput. All
+          Copyright &copy; {new Date().getFullYear()} Ajitsinh Rajput. All
           rights reserved.
         </p>
       </div>
 
       <div className="footer-iconTop">
-        <button
-          onClick={scrollToTop}
-          style={{
-            display: showTopButton ? "flex" : "none",
-          }}
-          aria-label="Back to top"
-        >
-          <i className="bx bx-up-arrow-alt"></i>
-        </button>
+        {showTopButton && (
+          <button onClick={scrollToTop} aria-label="Back to top">
+            ↑
+          </button>
+        )}
       </div>
     </footer>
   );
