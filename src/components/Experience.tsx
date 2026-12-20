@@ -4,12 +4,12 @@ const roles = [
     title: "Software Engineer",
     company: "Evolvic",
     location: "Montreal, Canada | Remote",
-    period: "May 2026 - Present",
+    period: "Nov 2025 - Present",
     summary:
-      "I joined Evolvic part-time in November 2025, continued through a co-op from January to April 2026 and became a permanent software engineer in May.",
+      "I joined Evolvic part-time in November 2025, continued through a co-op from January to April 2026 and became a permanent software engineer in May 2026. I lead development of Louna AI from requirements and architecture to production support.",
     highlights: [
       "Built scheduling and patient record features for Patient7 with React, TypeScript, FastAPI and PostgreSQL.",
-      "Built Google and Microsoft OAuth flows with secure token handling.",
+      "Defined API contracts and moved features into independently deployed services. I review and test changes made with Claude Code before release.",
       "Integrated Stripe subscriptions, coupon logic, trial onboarding, GA4, GTM, and LinkedIn Insight Tag.",
       "Deployed services on AWS ECS Fargate and investigated production failures using CloudWatch.",
     ],
@@ -19,7 +19,7 @@ const roles = [
     title: "Software Engineer",
     company: "Eonian Software Solutions",
     location: "Ahmedabad, India",
-    period: "Jan 2024 - Jan 2025",
+    period: "Jan 2024 - Dec 2024",
     summary:
       "Delivered enterprise CRM and automation systems for 500+ users across full-stack and Microsoft business platforms.",
     highlights: [
@@ -27,7 +27,7 @@ const roles = [
       "Built role-based CRM features with React, FastAPI, PostgreSQL, authentication, and authorization.",
       "Customized Dynamics 365 Sales modules including Leads, Opportunities, and security roles.",
       "Designed Power Apps, SharePoint lists/forms/permissions, Power Automate approval flows, and custom connectors.",
-      "Integrated Razorpay and built AI Builder OCR expense workflows that reduced reporting effort by about 30%.",
+      "Integrated Razorpay and automated expense processing, notifications and reporting. Together these workflows cut manual effort by about 30%.",
     ],
   },
   {

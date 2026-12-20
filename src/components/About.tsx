@@ -32,10 +32,10 @@ function About() {
         </div>
         <div className="proof-card">
           <span>Education</span>
-          <strong>Fanshawe College | GPA 4.13 / 4.20</strong>
+          <strong>Fanshawe College | GPA 4.12 / 4.20</strong>
           <p>
-            Mobile Application Development, completed April 2026, Dean's Honour
-            Roll.
+            Mobile Application Development, completed April 2026. President’s
+            Honour Roll and Dean’s Honour Roll.
           </p>
         </div>
         <div className="proof-card">

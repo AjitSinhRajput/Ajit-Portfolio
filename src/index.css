@@ -1335,3 +1335,29 @@ section {
     padding-block: 6rem;
   }
 }
+.ajit-portfolio-container {
+  align-items: start;
+}
+.ajit-portfolio-box.services-box {
+  padding: 0;
+  width: 100%;
+}
+.ajit-portfolio-layer {
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.ajit-portfolio-layer details {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--line-color);
+}
+.ajit-portfolio-layer summary {
+  padding-block: 1.3rem;
+  cursor: pointer;
+  color: var(--main-color);
+  font-size: 1.55rem;
+  font-weight: 600;
+}
+.ajit-portfolio-layer details p {
+  font-size: 1.55rem;
+  line-height: 1.6;
+}

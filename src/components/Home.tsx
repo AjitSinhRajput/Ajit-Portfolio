@@ -27,7 +27,7 @@ const Home: React.FC = () => {
             </a>
             <a
               href={assetPath("AjitResume.pdf")}
-              download="Ajit_Sinh_Rajput_Resume.pdf"
+              download="Ajitsinh_Rajput_Software_Engineer_Resume.pdf"
               className="btn btn-secondary"
             >
               Download Resume

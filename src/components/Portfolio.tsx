@@ -2,6 +2,8 @@ function Portfolio() {
   const projects = [
     {
       id: "Louna-AI",
+      decision:
+        "I used CloudWatch to investigate delays of 7 to 13 minutes when transcription services started cold. I proposed keeping capacity warm and measuring startup separately from audio processing so we could tell which step was slow.",
       title: "Louna AI",
       type: "Clinical documentation",
       technologies: "React, FastAPI, Amazon Bedrock, AWS",
@@ -10,6 +12,8 @@ function Portfolio() {
     },
     {
       id: "Patient7",
+      decision:
+        "I compared Next.js with React and Vite for a clinician-facing application and documented the trade-offs. I chose Vite for the client, then mapped access rules and audit trails to the steps clinicians take when reviewing and signing a chart.",
       title: "Patient7",
       type: "Electronic medical records",
       technologies: "React, TypeScript, Python, PostgreSQL",
@@ -18,6 +22,8 @@ function Portfolio() {
     },
     {
       id: "PrivateGPT",
+      decision:
+        "The client wanted to search documents using natural language without sending their contents to an external model. I set up PrivateGPT inside the client’s environment so the document processing and chat stayed on premises.",
       title: "PrivateGPT",
       type: "On-premises AI",
       technologies: "PrivateGPT, CRM integration",
@@ -39,11 +45,18 @@ function Portfolio() {
         "Low-code expense tracker using OCR extraction, structured SharePoint lists, permission models, and manager approval automation to reduce reporting effort.",
     },
     {
-      title: "AI & Image Processing Platform",
+      title: "AI and Document Processing Platform",
       type: "Product",
       technologies: "Next.js, FastAPI, Hugging Face, Mistral, LLaMA, LLaVA",
       description:
         "Full-stack platform for image enhancement, OCR, background removal, and model-backed processing with credit-based workflows and API integrations.",
+    },
+    {
+      title: "Bilingual Clinic Websites",
+      type: "Healthcare",
+      technologies: "Next.js, TypeScript, Google Tag Manager, GA4",
+      description:
+        "I maintain English and French clinic sites. I separate general analytics from conversion tracking so ad reports count appointment requests, contact forms and phone calls.",
     },
     {
       title: "Face Recognition Attendance",
@@ -83,6 +96,12 @@ function Portfolio() {
               <p className="ajit-portfolio-description">
                 {project.description}
               </p>
+              {project.decision && (
+                <details>
+                  <summary>Engineering decisions</summary>
+                  <p>{project.decision}</p>
+                </details>
+              )}
             </div>
           </div>
         ))}
