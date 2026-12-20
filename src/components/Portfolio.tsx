@@ -1,11 +1,28 @@
 function Portfolio() {
   const projects = [
     {
-      title: "Louna AI Healthcare SaaS",
-      type: "Professional",
-      technologies: "React, TypeScript, FastAPI, PostgreSQL, AWS, Stripe",
+      id: "Louna-AI",
+      title: "Louna AI",
+      type: "Clinical documentation",
+      technologies: "React, FastAPI, Amazon Bedrock, AWS",
       description:
-        "Healthcare SaaS workflows with RBAC, Google/Microsoft OAuth, subscription billing, analytics, AWS Bedrock LLM integration, and AWS Transcribe audio processing.",
+        "I added a way to retry transcription from an existing recording when processing fails. Clinicians can recover the session without recording it again.",
+    },
+    {
+      id: "Patient7",
+      title: "Patient7",
+      type: "Electronic medical records",
+      technologies: "React, TypeScript, Python, PostgreSQL",
+      description:
+        "I built scheduling and charting workflows, including controls for signing and locking clinical notes and role-based access to patient records.",
+    },
+    {
+      id: "PrivateGPT",
+      title: "PrivateGPT",
+      type: "On-premises AI",
+      technologies: "PrivateGPT, CRM integration",
+      description:
+        "In 2024, I configured document chat on the client’s infrastructure. Staff could ask questions about files while the documents and queries stayed on premises.",
     },
     {
       title: "Enterprise CRM Platform",
@@ -40,7 +57,7 @@ function Portfolio() {
       type: "Personal",
       technologies: "React, TypeScript, Vite, Responsive UI",
       description:
-        "Personal engineering portfolio designed to present full-stack, Microsoft ecosystem, cloud, AI, and automation experience through a responsive interface.",
+        "I pre-rendered this site so visitors and crawlers can read every project before JavaScript loads. React adds the interactive controls.",
     },
   ];
 
@@ -48,17 +65,18 @@ function Portfolio() {
     <section className="ajit-portfolio" id="portfolio">
       <p className="section-kicker">Projects</p>
       <h2 className="ajit-portfolio-heading">
-        Selected work with <span>business impact.</span>
+        Selected <span>projects</span>
       </h2>
       <div className="ajit-portfolio-container">
-        {projects.map((project, index) => (
+        {projects.map((project) => (
           <div
-            key={index}
+            key={project.title}
+            id={project.id ? "work-" + project.id : undefined}
             className="ajit-portfolio-box services-box"
           >
             <div className="ajit-portfolio-layer">
               <span className="project-type">{project.type}</span>
-              <h4 className="ajit-portfolio-title">{project.title}</h4>
+              <h3 className="ajit-portfolio-title">{project.title}</h3>
               <p className="ajit-portfolio-technologies">
                 {project.technologies}
               </p>
