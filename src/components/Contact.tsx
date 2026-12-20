@@ -1,6 +1,6 @@
 import { useForm, ValidationError } from "@formspree/react";
 function Contact() {
-  const [state, handleSubmit] = useForm("xyznknqo"); // <-- your form ID
+  const [state, handleSubmit] = useForm("xyznknqo");
 
   if (state.succeeded) {
     return (
@@ -22,30 +22,35 @@ function Contact() {
           Let's discuss your next <span>software project.</span>
         </h2>
         <p>
-          I am open to software engineering, full-stack, Power Platform,
-          automation, and cloud-connected product work in Canada or remote.
+          Based in London, Ontario. I welcome conversations about full-stack
+          engineering, applied AI and healthcare products.
         </p>
         <div className="contact-links">
           <a href="mailto:asrrajput123ajit@gmail.com">
-            <i className="bx bx-envelope"></i>
             asrrajput123ajit@gmail.com
           </a>
-          <a href="tel:+13828821874">
-            <i className="bx bx-phone"></i>
-            +1 382-882-1874
-          </a>
-          <a href="https://www.linkedin.com/in/ajit-sinh-rajput-7961b5233/">
-            <i className="bx bxl-linkedin"></i>
+
+          <a href="https://www.linkedin.com/in/ajitsinh-rajput-7961b5233/">
             LinkedIn
           </a>
         </div>
       </div>
 
-      <form id="contactForm" onSubmit={handleSubmit}>
+      <form
+        action="https://formspree.io/f/xyznknqo"
+        method="post"
+        id="contactForm"
+        onSubmit={handleSubmit}
+      >
         <div className="inputbox">
           <label>
             Full Name
-            <input name="fullName" type="text" placeholder="Your name" required />
+            <input
+              name="fullName"
+              type="text"
+              placeholder="Your name"
+              required
+            />
           </label>
           <label>
             Email Address
@@ -76,6 +81,7 @@ function Contact() {
           Message
           <textarea
             cols={30}
+            maxLength={4000}
             rows={8}
             name="message"
             placeholder="Tell me what you are building or hiring for..."
@@ -87,6 +93,7 @@ function Contact() {
           field="message"
           errors={state.errors}
         />
+        <ValidationError errors={state.errors} />
         <button type="submit" disabled={state.submitting} className="btn">
           {state.submitting ? "Sending..." : "Send Message"}
         </button>
