@@ -6,19 +6,22 @@ import Services from "./components/Services";
 import Portfolio from "./components/Portfolio";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
-import Cursor from "./utils/Cursor";
 
 const App: React.FC = () => {
   return (
     <>
-      <Cursor />
+      <a className="skip" href="#content">
+        Skip to content
+      </a>
       <Header />
-      <Home />
-      <About />
-      <Experience />
-      <Services />
-      <Portfolio />
-      <Contact />
+      <main id="content">
+        <Home />
+        <About />
+        <Experience />
+        <Services />
+        <Portfolio />
+        <Contact />
+      </main>
       <Footer />
     </>
   );
