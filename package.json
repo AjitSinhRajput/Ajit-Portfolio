@@ -9,14 +9,13 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "deploy": "gh-pages -d dist"
+    "deploy": "gh-pages -d dist",
+    "postbuild": "vite build --ssr src/App.tsx --outDir node_modules/.portfolio-ssr && node prerender.mjs"
   },
   "dependencies": {
     "@formspree/react": "^3.0.0",
-    "antd": "^5.27.4",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "typed.js": "^2.1.0"
+    "react-dom": "^18.3.1"
   },
   "devDependencies": {
     "@eslint/js": "^9.36.0",
