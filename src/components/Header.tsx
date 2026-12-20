@@ -1,6 +1,4 @@
 import { useEffect, useState } from "react";
-import { Switch } from "antd";
-import { SunFilled, MoonFilled } from "@ant-design/icons";
 
 const navItems = [
   { id: "home", label: "Home" },
@@ -15,7 +13,14 @@ const Header: React.FC = () => {
   const [activeSection, setActiveSection] = useState("home");
   const [isSticky, setIsSticky] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [theme, setTheme] = useState(localStorage.getItem("theme") || "dark");
+  const [theme, setTheme] = useState("dark");
+  useEffect(() => {
+    try {
+      if (localStorage.getItem("theme") === "light") setTheme("light");
+    } catch {
+      /* Storage is optional. */
+    }
+  }, []);
 
   useEffect(() => {
     let ticking = false;
@@ -39,7 +44,7 @@ const Header: React.FC = () => {
           if (!closest) return section;
 
           const closestDistance = Math.abs(
-            closest.getBoundingClientRect().top - activationLine
+            closest.getBoundingClientRect().top - activationLine,
           );
           const sectionDistance = Math.abs(rect.top - activationLine);
 
@@ -49,7 +54,7 @@ const Header: React.FC = () => {
       const sectionId = active?.id;
       if (sectionId) {
         setActiveSection((current) =>
-          current === sectionId ? current : sectionId
+          current === sectionId ? current : sectionId,
         );
       }
 
@@ -74,7 +79,11 @@ const Header: React.FC = () => {
 
   useEffect(() => {
     document.body.classList.toggle("light-theme", theme === "light");
-    localStorage.setItem("theme", theme);
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {
+      /* Private browsing */
+    }
   }, [theme]);
 
   const toggleTheme = () => setTheme(theme === "dark" ? "light" : "dark");
@@ -83,7 +92,15 @@ const Header: React.FC = () => {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className={`header ${isSticky ? "sticky" : ""}`}>
+    <header
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && menuOpen) {
+          closeMenu();
+          document.getElementById("menu-icon")?.focus();
+        }
+      }}
+      className={`header ${isSticky ? "sticky" : ""}`}
+    >
       <a href="#home" className="logo" onClick={closeMenu}>
         <span className="logo-mark">&lt;</span>Ajit.dev
         <span className="logo-mark">/&gt;</span>
@@ -98,7 +115,7 @@ const Header: React.FC = () => {
           aria-expanded={menuOpen}
           aria-controls="primary-navigation"
         >
-          <i className={`bx ${menuOpen ? "bx-x" : "bx-menu"}`}></i>
+          {menuOpen ? "Close" : "Menu"}
         </button>
       </div>
       <nav
@@ -116,12 +133,9 @@ const Header: React.FC = () => {
           </a>
         ))}
         <div className="theme-switch-container">
-          <Switch
-            checked={theme === "light"}
-            onChange={toggleTheme}
-            checkedChildren={<SunFilled />}
-            unCheckedChildren={<MoonFilled />}
-          />
+          <button type="button" className="theme-control" onClick={toggleTheme}>
+            {theme === "light" ? "Dark mode" : "Light mode"}
+          </button>
         </div>
       </nav>
     </header>
