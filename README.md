@@ -8,14 +8,14 @@ Personal software engineering portfolio built with React, TypeScript, and Vite.
 - TypeScript
 - Vite
 - Formspree contact form
-- Ant Design theme switch
-- Typed.js hero text
+- Static HTML generation with React hydration
+- Native theme controls and system fonts
 - GitHub Pages deployment
 
 ## Local Development
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -35,6 +35,12 @@ Run these before deploying:
 npm run lint
 npm run build
 ```
+
+The build renders the same React components to HTML, then adds interactivity in the browser. Check the production output with `npm run preview`. The site uses the /Ajit-Portfolio/ base path.
+
+## Public configuration
+
+The browser sends contact messages to Formspree. The form ID is public. Never include credentials in frontend variables, source files or public assets. Review the downloadable resume before publishing. The production content security policy lives in prerender.mjs.
 
 ## Deployment
 
