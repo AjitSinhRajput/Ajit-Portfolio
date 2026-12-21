@@ -1142,3 +1142,8 @@ main :target {
     animation: none !important;
   }
 }
+
+/* Keep transformed artwork inside the page without creating a scroll container. */
+main {
+  overflow-x: clip;
+}
