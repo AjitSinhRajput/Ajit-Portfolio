@@ -92,6 +92,13 @@ const Header = ({ detail }: { detail: boolean }) => {
     }
   }, [theme]);
 
+  useEffect(() => {
+    const desktop = matchMedia("(min-width: 901px)");
+    const resetMenu = () => setMenuOpen(false);
+    desktop.addEventListener("change", resetMenu);
+    return () => desktop.removeEventListener("change", resetMenu);
+  }, []);
+
   const toggleTheme = () => setTheme(theme === "dark" ? "light" : "dark");
 
   const toggleMenu = () => setMenuOpen((prev) => !prev);
@@ -100,7 +107,11 @@ const Header = ({ detail }: { detail: boolean }) => {
   return (
     <header
       onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) closeMenu();
+        if (
+          event.relatedTarget &&
+          !event.currentTarget.contains(event.relatedTarget)
+        )
+          closeMenu();
       }}
       onKeyDown={(event) => {
         if (event.key === "Escape" && menuOpen) {
@@ -137,13 +148,18 @@ const Header = ({ detail }: { detail: boolean }) => {
           className="menu-toggle"
           id="menu-icon"
           onClick={toggleMenu}
-          aria-label="Toggle navigation"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
           aria-controls="primary-navigation"
         >
-          {menuOpen ? "Close" : "Menu"}
+          <span className="menu-label" aria-hidden="true">
+            <span>Menu</span>
+            <span>Close</span>
+          </span>
+          <span className="menu-bars" aria-hidden="true" />
         </button>
       </div>
+      <div className="menu-shade" aria-hidden="true" onClick={closeMenu} />
       <nav
         className={`navbar ${menuOpen ? "active" : ""}`}
         aria-label="Primary"
@@ -164,6 +180,40 @@ const Header = ({ detail }: { detail: boolean }) => {
             {item.label}
           </a>
         ))}
+        <div className="appearance">
+          <span>Appearance</span>
+          <div className="mode-picker" role="group" aria-label="Appearance">
+            {["light", "dark"].map((mode) => (
+              <button
+                type="button"
+                key={mode}
+                aria-pressed={theme === mode}
+                onClick={() => setTheme(mode)}
+              >
+                <svg
+                  aria-hidden="true"
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  fill="none"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                >
+                  {mode === "light" ? (
+                    <>
+                      <circle cx="12" cy="12" r="4" />
+                      <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+                    </>
+                  ) : (
+                    <path d="M21 14A9.3 9.3 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z" />
+                  )}
+                </svg>
+                {mode === "light" ? "Light" : "Dark"}
+              </button>
+            ))}
+          </div>
+        </div>
         <div className="theme-switch-container">
           <button
             type="button"
