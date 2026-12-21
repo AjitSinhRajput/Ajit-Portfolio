@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
@@ -6,8 +7,11 @@ import App, { projects } from "./node_modules/.portfolio-ssr/ssr.js";
 const template = await readFile("dist/index.html", "utf8");
 const root = '<div id="root"></div>';
 if (!template.includes(root)) throw Error("Missing app container");
+// Restore the palette before first paint, permitting only this exact inline script.
+const palette = template.match(/<script id="palette">([^<]+)<\/script>/)[1];
+const digest = createHash("sha256").update(palette).digest("base64");
 const policy =
-  "default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://formspree.io; form-action https://formspree.io";
+  "default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-" + digest + "'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://formspree.io; form-action https://formspree.io";
 const base = "https://ajitsinhrajput.github.io/Ajit-Portfolio/";
 const urls = [base];
 const escape = (s) =>

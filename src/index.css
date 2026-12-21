@@ -33,7 +33,7 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-wrap: anywhere;
 }
-body.light-theme {
+.light-theme body {
   --bg: #f9faff;
   --panel: white;
   --muted: #474f65;
@@ -157,6 +157,12 @@ header.sticky {
   place-items: center;
   color: var(--text);
   line-height: 1;
+}
+.theme-control span::before {
+  content: "☼";
+}
+.light-theme .theme-control span::before {
+  content: "☾";
 }
 .theme-control:hover,
 .motion:hover,
@@ -1428,5 +1434,10 @@ main {
   .header *:before,
   .header *:after {
     transition: none !important;
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .awaiting-reveal:not(:focus-within) {
+    opacity: 0;
   }
 }

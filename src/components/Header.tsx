@@ -16,19 +16,22 @@ const Header = ({ detail }: { detail: boolean }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [theme, setTheme] = useState("dark");
   useEffect(() => {
-    try {
-      if (localStorage.getItem("theme") === "light") setTheme("light");
-    } catch {
-      /* Storage is optional. */
+    if (document.documentElement.classList.contains("light-theme")) {
+      setTheme("light");
     }
   }, []);
 
   useEffect(() => {
     let ticking = false;
+    let compact = false;
 
     const updateHeaderState = () => {
-      const nextSticky = window.scrollY > 80;
-      setIsSticky((current) => (current === nextSticky ? current : nextSticky));
+      // A small reversal near the threshold should not restart the logo.
+      const nextSticky = window.scrollY > (compact ? 36 : 80);
+      if (compact !== nextSticky) {
+        compact = nextSticky;
+        setIsSticky(compact);
+      }
 
       const sections = navItems
         .map((item) => document.getElementById(item.id))
@@ -83,14 +86,15 @@ const Header = ({ detail }: { detail: boolean }) => {
     };
   }, [detail]);
 
-  useEffect(() => {
-    document.body.classList.toggle("light-theme", theme === "light");
+  function chooseTheme(mode: string) {
+    document.documentElement.classList.toggle("light-theme", mode === "light");
+    setTheme(mode);
     try {
-      localStorage.setItem("theme", theme);
+      localStorage.setItem("theme", mode);
     } catch {
-      /* Private browsing */
+      /* The selected theme still works without storage. */
     }
-  }, [theme]);
+  }
 
   useEffect(() => {
     const desktop = matchMedia("(min-width: 901px)");
@@ -99,7 +103,7 @@ const Header = ({ detail }: { detail: boolean }) => {
     return () => desktop.removeEventListener("change", resetMenu);
   }, []);
 
-  const toggleTheme = () => setTheme(theme === "dark" ? "light" : "dark");
+  const toggleTheme = () => chooseTheme(theme === "dark" ? "light" : "dark");
 
   const toggleMenu = () => setMenuOpen((prev) => !prev);
   const closeMenu = () => setMenuOpen(false);
@@ -188,7 +192,7 @@ const Header = ({ detail }: { detail: boolean }) => {
                 type="button"
                 key={mode}
                 aria-pressed={theme === mode}
-                onClick={() => setTheme(mode)}
+                onClick={() => chooseTheme(mode)}
               >
                 <svg
                   aria-hidden="true"
@@ -221,7 +225,7 @@ const Header = ({ detail }: { detail: boolean }) => {
             onClick={toggleTheme}
             aria-label={theme === "light" ? "Dark mode" : "Light mode"}
           >
-            {theme === "light" ? "☾" : "☼"}
+            <span aria-hidden="true" />
           </button>
         </div>
       </nav>

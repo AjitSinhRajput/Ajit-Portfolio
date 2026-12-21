@@ -125,8 +125,10 @@ export default function Sculpture() {
       );
       if (el!.width === size) return;
       el!.width = el!.height = size;
+      draw();
       refresh();
     }
+
     const observer = new ResizeObserver(resize);
     observer.observe(el);
     const intersection = new IntersectionObserver(([entry]) => {

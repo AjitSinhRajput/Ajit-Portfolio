@@ -74,23 +74,15 @@ export function installReveals() {
       delay,
     );
   }
-  const seen = new WeakSet<Element>();
+  const pending = new Set<Element>();
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
         const el = entry.target;
-        if (!entry.isIntersecting) {
-          // Only rearm after the visitor scrolls well above this item.
-          if (
-            entry.boundingClientRect.top >= innerHeight &&
-            !el.getAnimations().length
-          )
-            seen.delete(el);
-          continue;
-        }
-        if (seen.has(el) || reduced.matches || el.matches(":focus-within"))
-          continue;
-        seen.add(el);
+        if (!entry.isIntersecting || !pending.delete(el)) continue;
+        observer.unobserve(el);
+        el.classList.remove("awaiting-reveal");
+        if (reduced.matches || el.matches(":focus-within")) continue;
         if (el.matches(".art")) {
           revealArt(el);
         } else if (el.matches(".case, .workflow ol")) {
@@ -122,8 +114,17 @@ export function installReveals() {
     .querySelectorAll(
       "section:not(.home) > h2, .feature, .art, .case, .timeline-item, .workflow-intro, .workflow ol, .skill-grid article, .about-content, .proof-card, .chapter, .credits, .contact-panel, .contact form, .footer-main",
     )
-    .forEach((el) => observer.observe(el));
+    .forEach((el) => {
+      // Never animate content that was already painted during page load.
+      if (reduced.matches || el.getBoundingClientRect().top < innerHeight) return;
+      pending.add(el);
+      el.classList.add("awaiting-reveal");
+      observer.observe(el);
+    });
   function finish() {
+    observer.disconnect();
+    pending.forEach((el) => el.classList.remove("awaiting-reveal"));
+    pending.clear();
     running.forEach((animation) => animation.cancel());
   }
   function onFocus(e: FocusEvent) {
@@ -134,7 +135,6 @@ export function installReveals() {
   reduced.addEventListener("change", finish);
   window.addEventListener("beforeprint", finish);
   return () => {
-    observer.disconnect();
     finish();
     reduced.removeEventListener("change", finish);
     document.removeEventListener("focusin", onFocus);
