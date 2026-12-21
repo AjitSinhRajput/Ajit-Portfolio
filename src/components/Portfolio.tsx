@@ -1,5 +1,38 @@
 import { assetPath } from "../utils/assets";
 import { projects } from "../projects";
+function ProductLink({ project }: { project: (typeof projects)[number] }) {
+  return (
+    <>
+      {" "}
+      {project.website && (
+        <a
+          className="product-url"
+          href={project.website}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={
+            "Visit the official " +
+            project.title +
+            " website (opens in a new tab)"
+          }
+        >
+          Visit {project.title}{" "}
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            aria-hidden="true"
+          >
+            <path d="M3 13 13 3M4 3h9v9" />
+          </svg>
+        </a>
+      )}
+    </>
+  );
+}
 function projectURL(slug: string) {
   return assetPath("work/" + slug + "/");
 }
@@ -88,6 +121,7 @@ export function CaseStudy({ index }: { index: number }) {
           <h1>{project.title}</h1>
           <p className="role">{project.headline}</p>
           <p className="lead">{project.description}</p>
+          <ProductLink project={project} />
         </div>
         <Art i={index} />
       </div>
@@ -166,13 +200,16 @@ function Portfolio() {
             <h3>{project.title}</h3>
             <p>{project.description}</p>
 
-            <a
-              className="story-link"
-              href={projectURL(project.slug)}
-              aria-label={"View my contribution to " + project.title}
-            >
-              View my contribution <span aria-hidden="true">→</span>
-            </a>
+            <div className="case-links">
+              <a
+                className="story-link"
+                href={projectURL(project.slug)}
+                aria-label={"View my contribution to " + project.title}
+              >
+                View my contribution <span aria-hidden="true">→</span>
+              </a>
+              <ProductLink project={project} />
+            </div>
           </div>
         </article>
       ))}
