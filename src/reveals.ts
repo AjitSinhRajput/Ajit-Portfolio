@@ -1,0 +1,143 @@
+// Content starts visible for non-scripted visits, search and fragment links.
+export function installReveals() {
+  if (!("IntersectionObserver" in window) || !Element.prototype.animate) return;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const running = new Set<Animation>();
+  const ease = "cubic-bezier(.19,.85,.24,1)";
+  function play(
+    target: Element,
+    frames: Keyframe[],
+    duration: number,
+    delay = 0,
+  ) {
+    const animation = target.animate(frames, {
+      duration,
+      delay,
+      easing: ease,
+      fill: "backwards",
+    });
+    running.add(animation);
+    animation.onfinish = animation.oncancel = () => running.delete(animation);
+  }
+  function revealArt(art: Element) {
+    const svg = art.querySelector("svg");
+    if (!svg) return;
+    play(
+      svg,
+      [
+        { scale: ".8", rotate: "-10deg" },
+        { scale: "1", rotate: "0deg" },
+      ],
+      1300,
+    );
+    // Animate the geometry separately from the hover transform.
+    svg.querySelectorAll(":scope > path").forEach((line, i) => {
+      play(
+        line,
+        [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }],
+        1150,
+        140 + i * 12,
+      );
+    });
+    svg.querySelectorAll(":scope > g").forEach((layer, i) => {
+      play(
+        layer,
+        [
+          { opacity: 0, translate: "0 -90px" },
+          { opacity: 1, translate: "0 7px", offset: 0.78 },
+          { opacity: 1, translate: "0 0" },
+        ],
+        930,
+        100 + i * 175,
+      );
+    });
+    svg.querySelectorAll(":scope > rect").forEach((ring, i) => {
+      play(
+        ring,
+        [
+          { opacity: 0, rotate: "-65deg", scale: ".55" },
+          { opacity: 1, rotate: "0deg", scale: "1" },
+        ],
+        1050,
+        140 + i * 22,
+      );
+    });
+  }
+  function lift(el: Element, delay = 0) {
+    play(
+      el,
+      [
+        { opacity: 0, translate: "0 48px" },
+        { opacity: 1, translate: "0 0" },
+      ],
+      840,
+      delay,
+    );
+  }
+  const seen = new WeakSet<Element>();
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        const el = entry.target;
+        if (!entry.isIntersecting) {
+          // Only rearm after the visitor scrolls well above this item.
+          if (
+            entry.boundingClientRect.top >= innerHeight &&
+            !el.getAnimations().length
+          )
+            seen.delete(el);
+          continue;
+        }
+        if (seen.has(el) || reduced.matches || el.matches(":focus-within"))
+          continue;
+        seen.add(el);
+        if (el.matches(".art")) {
+          revealArt(el);
+        } else if (el.matches(".case, .workflow ol")) {
+          Array.from(el.children).forEach((child, i) =>
+            lift(child, 70 + i * 100),
+          );
+        } else if (el.matches(".feature")) {
+          play(
+            el,
+            [
+              { opacity: 0.08, scale: ".91", translate: "0 72px" },
+              { opacity: 1, scale: "1", translate: "0 0" },
+            ],
+            1000,
+          );
+        } else {
+          lift(
+            el,
+            el.matches(".skill-grid article") && innerWidth > 900
+              ? (Array.from(el.parentElement!.children).indexOf(el) % 3) * 95
+              : 0,
+          );
+        }
+      }
+    },
+    { rootMargin: "0px 0px -68px 0px" },
+  );
+  document
+    .querySelectorAll(
+      "section:not(.home) > h2, .feature, .art, .case, .timeline-item, .workflow-intro, .workflow ol, .skill-grid article, .about-content, .proof-card, .chapter, .credits, .contact-panel, .contact form, .footer-main",
+    )
+    .forEach((el) => observer.observe(el));
+  function finish() {
+    running.forEach((animation) => animation.cancel());
+  }
+  function onFocus(e: FocusEvent) {
+    if (e.target instanceof Element && e.target.matches(":focus-visible"))
+      finish();
+  }
+  document.addEventListener("focusin", onFocus);
+  reduced.addEventListener("change", finish);
+  window.addEventListener("beforeprint", finish);
+  return () => {
+    observer.disconnect();
+    finish();
+    reduced.removeEventListener("change", finish);
+    document.removeEventListener("focusin", onFocus);
+    window.removeEventListener("beforeprint", finish);
+  };
+}

@@ -45,7 +45,6 @@ export default function Footer() {
       </div>
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} Ajitsinh Rajput</span>
-        <span className="cursor-credit">Cursors by SeyfDesigner on Flaticon{" "}<a href="https://www.flaticon.com/free-icon/cursor_8369109" target="_blank" rel="noopener noreferrer">Solid</a> · <a href="https://www.flaticon.com/free-icon/cursor_8369108" target="_blank" rel="noopener noreferrer">Outline</a></span>
         <a href="#content">Back to top ↑</a>
       </div>
     </footer>

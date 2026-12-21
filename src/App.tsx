@@ -1,3 +1,4 @@
+import { installReveals } from "./reveals";
 import { useEffect } from "react";
 import Header from "./components/Header";
 import Home from "./components/Home";
@@ -11,43 +12,7 @@ import Footer from "./components/Footer";
 import { projects } from "./projects";
 const App = ({ slug = "" }: { slug?: string }) => {
   const index = projects.findIndex((project) => project.slug === slug);
-  useEffect(() => {
-    // Native scroll timelines handle both directions. Older browsers reveal on entry.
-    if (
-      CSS.supports("animation-timeline: view()") ||
-      !("IntersectionObserver" in window)
-    )
-      return;
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (
-            !entry.isIntersecting ||
-            motion.matches ||
-            entry.target.matches(":focus-within") ||
-            entry.boundingClientRect.top < 0
-          )
-            continue;
-          entry.target.animate(
-            [
-              { opacity: 0, transform: "translateY(32px)" },
-              { opacity: 1, transform: "none" },
-            ],
-            { duration: 550, easing: "cubic-bezier(.2,.8,.2,1)" },
-          );
-          observer.unobserve(entry.target);
-        }
-      },
-      { threshold: 0.08 },
-    );
-    document
-      .querySelectorAll(
-        ".feature, .timeline-item, .workflow, .skill-grid article, .chapter, .proof-card, .contact-panel, .footer-main",
-      )
-      .forEach((item) => observer.observe(item));
-    return () => observer.disconnect();
-  }, []);
+  useEffect(installReveals, []);
   return (
     <>
       <a className="skip" href="#content">

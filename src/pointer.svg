@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34">
+  <filter id="halo" x="-50%" y="-50%" width="200%" height="200%">
+    <feDropShadow dx="0" dy="1" stdDeviation="2.2" flood-color="#458dff" flood-opacity=".55"/>
+    <feDropShadow dx="0" dy="1" stdDeviation="1" flood-opacity=".45"/>
+  </filter>
+  <path filter="url(#halo)" fill="#0b1019" stroke="white" stroke-width="1.8"
+    d="M7 9 Q6.3 6.3 9 7.2 L25 13.8 Q27.6 15.1 24.7 16.3 L18.9 18.1 Q17.9 18.4 17.5 19.5 L15.5 25 Q14.3 27.5 13.2 24.7 Z"/>
+</svg>

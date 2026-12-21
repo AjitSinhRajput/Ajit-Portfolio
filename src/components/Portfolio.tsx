@@ -57,6 +57,8 @@ function Art({ i }: { i: number }) {
                   " 490 174"
                 }
                 stroke="currentColor"
+                pathLength="1"
+                strokeDasharray="1 1"
                 strokeOpacity={0.35 + j / 80}
                 strokeWidth="1.3"
               />
