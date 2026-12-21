@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://AjitSinhRajput.github.io/Ajit-Portfolio/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://ajitsinhrajput.github.io/Ajit-Portfolio/</loc></url>
+  <url><loc>https://ajitsinhrajput.github.io/Ajit-Portfolio/work/louna-ai/</loc></url>
+  <url><loc>https://ajitsinhrajput.github.io/Ajit-Portfolio/work/patient7/</loc></url>
+  <url><loc>https://ajitsinhrajput.github.io/Ajit-Portfolio/work/enterprise-crm/</loc></url>
 </urlset>
