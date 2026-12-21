@@ -980,14 +980,14 @@ footer a:hover {
 @media (hover: hover) and (pointer: fine) and (forced-colors: none) {
   body {
     cursor:
-      url("./cursor.svg") 2 2,
+      url("./cursor.png") 16 15,
       auto;
   }
   a,
   button:not(:disabled),
   summary {
     cursor:
-      url("./cursor-link.svg") 2 2,
+      url("./cursor-link.png") 16 15,
       pointer;
   }
   input,
@@ -1146,4 +1146,21 @@ main :target {
 /* Keep transformed artwork inside the page without creating a scroll container. */
 main {
   overflow-x: clip;
+}
+.footer-bottom {
+  flex-wrap: wrap;
+}
+.cursor-credit {
+  font-size: 12px;
+}
+.cursor-credit a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding-inline: 4px;
+}
+@media (max-width: 800px) {
+  .cursor-credit {
+    flex-basis: 100%;
+    order: 1;
+  }
 }

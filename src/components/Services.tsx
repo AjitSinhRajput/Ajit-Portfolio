@@ -38,10 +38,10 @@ const workflow = [
   ],
   [
     "Agent harnesses",
-    "I define the context, tool permissions and checks an agent needs for a task. I turn recurring instructions into reusable Claude Code skills.",
+    "I set up the context, permissions and checks an agent needs to work within a defined scope. I use test results to decide whether a change is ready for review.",
   ],
   [
-    "Orchestration",
+    "Agent orchestration",
     "I split work into focused tasks, sequence the dependencies and bring the results together. I review the combined changes and run tests before release.",
   ],
 ];
@@ -57,9 +57,10 @@ export default function Services() {
           <p className="eyebrow">Daily workflow</p>
           <h3>Engineering with Claude Code</h3>
           <p>
-            I use Claude Code to explore designs, implement changes and debug
-            issues. I decide what to delegate, review the code and take
-            responsibility for what ships.
+            I use Claude Code every day to plan changes, debug issues and test
+            implementations. I build reusable skills for recurring workflows
+            and choose which tools each agent can use. I review the code and
+            take responsibility for what ships.
           </p>
         </div>
         <ol>
