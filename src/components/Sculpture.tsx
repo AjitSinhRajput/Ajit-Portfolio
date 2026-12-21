@@ -94,10 +94,10 @@ export default function Sculpture() {
         turn.current +
         (media.matches || paused
           ? 0
-          : Math.min(1, window.scrollY / innerHeight) * 1.35);
-      if (now - previous >= 30 || !previous) {
+          : Math.min(1, window.scrollY / innerHeight) * 2.1);
+      if (now - previous >= 16 || !previous) {
         previous = now;
-        yaw += (dest - yaw) * (media.matches || drag ? 1 : 0.22);
+        yaw += (dest - yaw) * (media.matches || drag ? 1 : 0.28);
         if (Math.abs(dest - yaw) < 0.004) yaw = dest;
         draw();
       }
@@ -119,15 +119,18 @@ export default function Sculpture() {
     }
     window.addEventListener("scroll", scroll, { passive: true });
     function resize() {
-      el!.width = el!.height = Math.min(
+      const size = Math.min(
         1250,
         Math.round(el!.clientWidth * Math.min(devicePixelRatio, 2)),
       );
+      if (el!.width === size) return;
+      el!.width = el!.height = size;
       refresh();
     }
     const observer = new ResizeObserver(resize);
     observer.observe(el);
     const intersection = new IntersectionObserver(([entry]) => {
+      if (visible === entry.isIntersecting) return;
       visible = entry.isIntersecting;
       refresh();
     });
@@ -139,7 +142,7 @@ export default function Sculpture() {
     }
     function move(e: PointerEvent) {
       if (drag) {
-        turn.current += (e.clientX - last) * 0.012;
+        turn.current += (e.clientX - last) * 0.017;
         last = e.clientX;
         refresh();
       }
@@ -153,6 +156,7 @@ export default function Sculpture() {
     document.addEventListener("visibilitychange", refresh);
     media.addEventListener("change", refresh);
     resize();
+    schedule();
     return () => {
       window.removeEventListener("scroll", scroll);
       cancelAnimationFrame(frame);

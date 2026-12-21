@@ -9,7 +9,7 @@ Personal software engineering portfolio built with React, TypeScript, and Vite.
 - Vite
 - Formspree contact form
 - Static HTML generation with React hydration
-- Native theme controls and system fonts
+- Native theme controls and self-hosted Manrope
 - GitHub Pages deployment
 
 ## Local Development
@@ -47,3 +47,7 @@ The browser sends contact messages to Formspree. The form ID is public. Never in
 This project deploys to GitHub Pages from the generated `dist` folder using the `gh-pages` package.
 
 Full instructions are in [DEPLOYMENT.md](./DEPLOYMENT.md).
+
+## Permanent portfolio identity
+
+The AR monogram in [public/images/logo.svg](public/images/logo.svg) is the permanent portfolio logo. Keep its geometry intact across future redesigns, including the header and favicon. Only change the mark at Ajitsinh’s explicit request.

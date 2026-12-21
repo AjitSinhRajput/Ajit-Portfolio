@@ -1,6 +1,7 @@
 export const projects = [
   {
     slug: "louna-ai",
+    website: "https://louna.ai/",
     title: "Louna AI",
     owner: "Evolvic",
     type: "Clinical documentation",
@@ -26,6 +27,7 @@ export const projects = [
   },
   {
     slug: "patient7",
+    website: "https://patient7.com/",
     title: "Patient7",
     owner: "Evolvic",
     type: "Electronic medical records",

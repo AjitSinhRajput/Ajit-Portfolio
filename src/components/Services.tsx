@@ -31,13 +31,49 @@ const groups = [
   ],
 ];
 
+const workflow = [
+  [
+    "Sandboxing",
+    "I isolate experiments and run changes in controlled environments so I can test an idea before it reaches shared code.",
+  ],
+  [
+    "Agent harnesses",
+    "I define the context, tool permissions and checks an agent needs for a task. I turn recurring instructions into reusable Claude Code skills.",
+  ],
+  [
+    "Orchestration",
+    "I split work into focused tasks, sequence the dependencies and bring the results together. I review the combined changes and run tests before release.",
+  ],
+];
 export default function Services() {
   return (
     <section className="services" id="services">
       <p className="section-kicker">Skills</p>
       <h2 className="heading">
-        Tools I use <span>in practice</span>
+        Skills <span>and tools.</span>
       </h2>
+      <article className="workflow">
+        <div className="workflow-intro">
+          <p className="eyebrow">Daily workflow</p>
+          <h3>Engineering with Claude Code</h3>
+          <p>
+            I use Claude Code to explore designs, implement changes and debug
+            issues. I decide what to delegate, review the code and take
+            responsibility for what ships.
+          </p>
+        </div>
+        <ol>
+          {workflow.map(([name, body], i) => (
+            <li key={name}>
+              <span aria-hidden="true">0{i + 1}</span>
+              <div>
+                <h4>{name}</h4>
+                <p>{body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </article>
       <div className="skill-grid">
         {groups.map(([name, tools, use]) => (
           <article key={name}>
