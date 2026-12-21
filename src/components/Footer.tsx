@@ -1,40 +1,52 @@
-import { useEffect, useState } from "react";
+import { assetPath } from "../utils/assets";
+import { projects } from "../projects";
 
-function Footer() {
-  const [showTopButton, setShowTopButton] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      // Show button if user scrolls more than 200px
-      setShowTopButton(window.scrollY > 200);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "auto" });
-  };
-
+export default function Footer() {
   return (
-    <footer className="footer">
-      <div className="footer-text">
-        <p>
-          Copyright &copy; {new Date().getFullYear()} Ajitsinh Rajput. All
-          rights reserved.
-        </p>
+    <footer>
+      <div className="footer-main">
+        <div className="identity">
+          <a href={assetPath("#home")}>
+            Ajitsinh Rajput<span>.</span>
+          </a>
+          <p>
+            Full-Stack Software Engineer
+            <br />
+            London, Ontario, Canada
+          </p>
+        </div>
+        <nav aria-label="Featured work">
+          <strong>Selected work</strong>
+          {projects.map((p) => (
+            <a key={p.slug} href={assetPath("work/" + p.slug + "/")}>
+              {p.title}
+            </a>
+          ))}
+        </nav>
+        <nav aria-label="Professional profile">
+          <strong>Profile</strong>
+          <a href={assetPath("#experience")}>Experience</a>
+          <a href={assetPath("#services")}>Skills</a>
+          <a
+            href={assetPath("AjitResume.pdf")}
+            download="Ajitsinh_Rajput_Software_Engineer_Resume.pdf"
+          >
+            Download résumé
+          </a>
+        </nav>
+        <nav aria-label="Social and contact links">
+          <strong>Connect</strong>
+          <a href="https://www.linkedin.com/in/ajitsinh-rajput-7961b5233/">
+            LinkedIn
+          </a>
+          <a href="https://github.com/AjitSinhRajput">GitHub</a>
+          <a href="mailto:asrrajput123ajit@gmail.com">Email me</a>
+        </nav>
       </div>
-
-      <div className="footer-iconTop">
-        {showTopButton && (
-          <button onClick={scrollToTop} aria-label="Back to top">
-            ↑
-          </button>
-        )}
+      <div className="footer-bottom">
+        <span>© {new Date().getFullYear()} Ajitsinh Rajput</span>
+        <a href="#content">Back to top ↑</a>
       </div>
     </footer>
   );
 }
-
-export default Footer;

@@ -1,15 +1,16 @@
+import { assetPath } from "../utils/assets";
 import { useEffect, useState } from "react";
 
 const navItems = [
   { id: "home", label: "Home" },
-  { id: "about", label: "About" },
+  { id: "portfolio", label: "Work" },
   { id: "experience", label: "Experience" },
   { id: "services", label: "Skills" },
-  { id: "portfolio", label: "Projects" },
+  { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ];
 
-const Header: React.FC = () => {
+const Header = ({ detail }: { detail: boolean }) => {
   const [activeSection, setActiveSection] = useState("home");
   const [isSticky, setIsSticky] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -51,7 +52,12 @@ const Header: React.FC = () => {
           return sectionDistance < closestDistance ? section : closest;
         }, null);
 
-      const sectionId = active?.id;
+      const sectionId =
+        detail &&
+        document.getElementById("contact")!.getBoundingClientRect().top >
+          activationLine
+          ? "portfolio"
+          : active?.id;
       if (sectionId) {
         setActiveSection((current) =>
           current === sectionId ? current : sectionId,
@@ -75,7 +81,7 @@ const Header: React.FC = () => {
       window.removeEventListener("scroll", scheduleUpdate);
       window.removeEventListener("resize", scheduleUpdate);
     };
-  }, []);
+  }, [detail]);
 
   useEffect(() => {
     document.body.classList.toggle("light-theme", theme === "light");
@@ -93,6 +99,9 @@ const Header: React.FC = () => {
 
   return (
     <header
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) closeMenu();
+      }}
       onKeyDown={(event) => {
         if (event.key === "Escape" && menuOpen) {
           closeMenu();
@@ -101,9 +110,23 @@ const Header: React.FC = () => {
       }}
       className={`header ${isSticky ? "sticky" : ""}`}
     >
-      <a href="#home" className="logo" onClick={closeMenu}>
-        <span className="logo-mark">&lt;</span>Ajit.dev
-        <span className="logo-mark">/&gt;</span>
+      <a
+        href={detail ? assetPath("#home") : "#home"}
+        className="logo"
+        aria-label="Ajitsinh Rajput home"
+        onClick={closeMenu}
+      >
+        <svg
+          viewBox="0 0 56 36"
+          width="46"
+          height="32"
+          fill="currentColor"
+          aria-hidden="true"
+          role="img"
+        >
+          <path d="M1 34 19 2h7L9 34zm14 0 14-25 5 9-9 16zm16 0 5-9 6 9zm-1-32h12c16 0 17 18 7 23l6 9h-9l-9-15h5c7 0 7-10 0-10h-8z" />
+        </svg>
+        <span>Ajitsinh Rajput</span>
       </a>
       <div className="header-right">
         <button
@@ -120,11 +143,17 @@ const Header: React.FC = () => {
       </div>
       <nav
         className={`navbar ${menuOpen ? "active" : ""}`}
+        aria-label="Primary"
         id="primary-navigation"
       >
         {navItems.map((item) => (
           <a
-            href={`#${item.id}`}
+            aria-current={activeSection === item.id ? "location" : undefined}
+            href={
+              detail && item.id !== "contact"
+                ? assetPath("#" + item.id)
+                : "#" + item.id
+            }
             className={activeSection === item.id ? "active" : ""}
             onClick={closeMenu}
             key={item.id}
@@ -133,8 +162,13 @@ const Header: React.FC = () => {
           </a>
         ))}
         <div className="theme-switch-container">
-          <button type="button" className="theme-control" onClick={toggleTheme}>
-            {theme === "light" ? "Dark mode" : "Light mode"}
+          <button
+            type="button"
+            className="theme-control"
+            onClick={toggleTheme}
+            aria-label={theme === "light" ? "Dark mode" : "Light mode"}
+          >
+            {theme === "light" ? "☾" : "☼"}
           </button>
         </div>
       </nav>

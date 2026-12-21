@@ -10,9 +10,10 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "deploy": "gh-pages -d dist",
-    "postbuild": "vite build --ssr src/App.tsx --outDir node_modules/.portfolio-ssr && node prerender.mjs"
+    "postbuild": "vite build --ssr src/ssr.ts --outDir node_modules/.portfolio-ssr && node prerender.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
     "@formspree/react": "^3.0.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"

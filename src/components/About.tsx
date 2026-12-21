@@ -1,34 +1,27 @@
 function About() {
-  const strengths = [
-    "React, TypeScript, FastAPI, PostgreSQL",
-    "OAuth, RBAC, JWT, secure data flows",
-    "AWS EC2, S3, RDS, Bedrock, Transcribe",
-    "Power Apps, Power Automate, SharePoint, Dynamics 365",
-  ];
-
   return (
     <section className="about" id="about">
       <div className="about-content">
-        <p className="section-kicker">Profile</p>
+        <p className="section-kicker">About</p>
         <h2 className="heading">
-          From requirements to <span>production support.</span>
+          How I <span>work.</span>
         </h2>
         <p>
-          At Evolvic, I work on clinical documentation and practice management.
-          One problem I tackled was how to recover a failed transcription
-          without asking a clinician to record the session again.
+          I start by asking users to walk me through their day. Before I start
+          building, I want to understand what slows people down, what needs to
+          stay familiar and how we will know the change helped.
         </p>
         <p>
-          At Eonian, the challenge was privacy. In 2024, I set up PrivateGPT so
-          staff could ask questions about internal documents without sending
-          them to an external AI service.
+          I like learning new tools when the problem calls for them. I also stay
+          involved after launch, reading logs, tracing failures and working with
+          the team to make the next release more reliable.
         </p>
       </div>
       <div className="about-proof">
         <div className="proof-card">
           <span>Current Role</span>
           <strong>Software Engineer at Evolvic</strong>
-          <p>Healthcare SaaS using React, TypeScript, FastAPI, PostgreSQL.</p>
+          <p>Full-stack engineering for healthcare products.</p>
         </div>
         <div className="proof-card">
           <span>Education</span>
@@ -43,11 +36,6 @@ function About() {
           <strong>B.E. Computer Engineering | CGPA 8.01 / 10</strong>
           <p>L.J. Institute of Engineering & Technology, India.</p>
         </div>
-        <ul className="strength-list">
-          {strengths.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
       </div>
     </section>
   );

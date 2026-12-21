@@ -1,79 +1,83 @@
 import { assetPath } from "../utils/assets";
+import Sculpture from "./Sculpture";
 
-const Home: React.FC = () => {
+export default function Home() {
   return (
-    <section className="home" id="home">
-      <div className="hero-shell">
-        <div className="home-content">
-          <p className="section-kicker">London, Ontario · Canada</p>
-          <h1>Ajitsinh Rajput</h1>
-          <p className="role-title">
-            <span className="multiple-text">Full-Stack Software Engineer</span>
-          </p>
-          <p className="hero-subtitle">
-            I build healthcare software and AI tools. I work with users to
-            understand the problem, ship the solution and support it in
-            production.
-          </p>
-          <div className="hero-signals">
-            <span>React + TypeScript</span>
-            <span>AWS + PostgreSQL</span>
-            <span>Python + FastAPI</span>
-            <span>Amazon Bedrock</span>
-          </div>
-          <div className="hero-actions">
-            <a href="#portfolio" className="btn">
-              View Projects
-            </a>
-            <a
-              href={assetPath("AjitResume.pdf")}
-              download="Ajitsinh_Rajput_Software_Engineer_Resume.pdf"
-              className="btn btn-secondary"
+    <section id="home" className="home">
+      <div className="intro">
+        <p className="location">
+          <span />
+          London, Ontario · Canada
+        </p>
+        <h1>
+          Ajitsinh
+          <br />
+          <span>Rajput.</span>
+        </h1>
+        <p className="role">Full-Stack Software Engineer</p>
+        <p className="lead">
+          I build healthcare and enterprise software. I take products from the
+          first conversation with users through architecture, launch and
+          production support.
+        </p>
+        <div className="actions">
+          <a className="btn" href="#portfolio">
+            Explore work <span aria-hidden="true">↓</span>
+          </a>
+          <a
+            className="resume"
+            href={assetPath("AjitResume.pdf")}
+            download="Ajitsinh_Rajput_Software_Engineer_Resume.pdf"
+          >
+            Résumé{" "}
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              aria-hidden="true"
             >
-              Download Resume
-            </a>
-          </div>
-          <div className="social-media">
-            <a
-              href="https://www.linkedin.com/in/ajitsinh-rajput-7961b5233/"
-              aria-label="LinkedIn profile"
-            >
-              LinkedIn
-            </a>
-            <a href="mailto:asrrajput123ajit@gmail.com" aria-label="Email Ajit">
-              Email
-            </a>
-            <a
-              href="https://github.com/AjitSinhRajput"
-              aria-label="GitHub profile"
-            >
-              GitHub
-            </a>
-          </div>
+              <path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5" />
+            </svg>
+          </a>
         </div>
-
-        <aside className="home-visual" aria-label="Selected work">
-          <div className="work-index">
-            <p className="section-kicker">Selected work</p>
-            {[
-              ["Louna AI", "Recovering interrupted transcriptions"],
-              ["Patient7", "Scheduling and clinical records"],
-              ["PrivateGPT", "Document chat on private infrastructure"],
-            ].map(([name, summary], index) => (
-              <a key={name} href={"#work-" + name.replace(" ", "-")}>
-                <span>0{index + 1}</span>
-                <div>
-                  <strong>{name}</strong>
-                  <p>{summary}</p>
-                </div>
-                <span aria-hidden="true">↘</span>
-              </a>
-            ))}
-          </div>
-        </aside>
+      </div>
+      <Sculpture />
+      <div className="hero-foot">
+        <span>
+          Currently at <b>Evolvic</b>
+        </span>
+        <a href="https://github.com/AjitSinhRajput">
+          GitHub
+          <svg
+            width="13"
+            height="13"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            aria-hidden="true"
+          >
+            <path d="M3 13 13 3M4 3h9v9" />
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/ajitsinh-rajput-7961b5233/">
+          LinkedIn
+          <svg
+            width="13"
+            height="13"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            aria-hidden="true"
+          >
+            <path d="M3 13 13 3M4 3h9v9" />
+          </svg>
+        </a>
       </div>
     </section>
   );
-};
-
-export default Home;
+}

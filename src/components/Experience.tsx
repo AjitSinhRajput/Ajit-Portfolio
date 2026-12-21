@@ -8,10 +8,9 @@ const roles = [
     summary:
       "I joined Evolvic part-time in November 2025, continued through a co-op from January to April 2026 and became a permanent software engineer in May 2026. I lead development of Louna AI from requirements and architecture to production support.",
     highlights: [
-      "Built scheduling and patient record features for Patient7 with React, TypeScript, FastAPI and PostgreSQL.",
-      "Defined API contracts and moved features into independently deployed services. I review and test changes made with Claude Code before release.",
-      "Integrated Stripe subscriptions, coupon logic, trial onboarding, GA4, GTM, and LinkedIn Insight Tag.",
-      "Deployed services on AWS ECS Fargate and investigated production failures using CloudWatch.",
+      "I shape technical plans for Patient7 and coordinate delivery with product, design and QA.",
+      "I support client demonstrations, acceptance testing and production releases for healthcare software.",
+      "I work across full-stack development, AI integration, subscription products and cloud operations.",
     ],
   },
   {
@@ -23,11 +22,9 @@ const roles = [
     summary:
       "Delivered enterprise CRM and automation systems for 500+ users across full-stack and Microsoft business platforms.",
     highlights: [
-      "Set up PrivateGPT on premises for a German client so staff could query internal documents locally.",
-      "Built role-based CRM features with React, FastAPI, PostgreSQL, authentication, and authorization.",
-      "Customized Dynamics 365 Sales modules including Leads, Opportunities, and security roles.",
-      "Designed Power Apps, SharePoint lists/forms/permissions, Power Automate approval flows, and custom connectors.",
-      "Integrated Razorpay and automated expense processing, notifications and reporting. Together these workflows cut manual effort by about 30%.",
+      "Developed CRM features and integrations for teams with different business responsibilities.",
+      "Delivered document processing and privacy-focused AI capabilities alongside workflow automation.",
+      "Helped reduce manual operational effort by about 30% across approval, expense and reporting workflows.",
     ],
   },
   {
@@ -51,7 +48,7 @@ function Experience() {
     <section className="experience" id="experience">
       <p className="section-kicker">Experience</p>
       <h2 className="heading">
-        Production work across <span>SaaS, CRM, automation,</span> and AI.
+        Where I’ve <span>worked.</span>
       </h2>
       <div className="timeline">
         {roles.map((role) => (

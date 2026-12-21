@@ -8,7 +8,7 @@ function Contact() {
         <h2 className="heading">
           Message <span>sent.</span>
         </h2>
-        <p className="success-message">
+        <p className="success-message" role="status">
           Thanks. I will get back to you as soon as possible.
         </p>
       </section>
@@ -19,11 +19,11 @@ function Contact() {
       <div className="contact-panel">
         <p className="section-kicker">Contact</p>
         <h2 className="heading">
-          Let's discuss your next <span>software project.</span>
+          Let’s <span>talk.</span>
         </h2>
         <p>
-          Based in London, Ontario. I welcome conversations about full-stack
-          engineering, applied AI and healthcare products.
+          Hiring for a product team or working on a challenge in healthcare or
+          applied AI? Tell me what you’re building.
         </p>
         <div className="contact-links">
           <a href="mailto:asrrajput123ajit@gmail.com">
@@ -64,7 +64,7 @@ function Contact() {
         </div>
         <div className="inputbox">
           <label>
-            Phone
+            Phone (optional)
             <input name="mobile" type="tel" placeholder="+1 ..." />
           </label>
           <label>
@@ -82,7 +82,7 @@ function Contact() {
           <textarea
             cols={30}
             maxLength={4000}
-            rows={8}
+            rows={4}
             name="message"
             placeholder="Tell me what you are building or hiring for..."
             required
