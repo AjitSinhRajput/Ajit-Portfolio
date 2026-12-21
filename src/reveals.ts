@@ -22,10 +22,12 @@ export function installReveals() {
   function revealArt(art: Element) {
     const svg = art.querySelector("svg");
     if (!svg) return;
+    // Detail artwork may already be painted. Keep the shapes visible throughout.
+    const detail = art.closest(".story") !== null;
     play(
       svg,
       [
-        { scale: ".8", rotate: "-10deg" },
+        { scale: detail ? ".96" : ".8", rotate: detail ? "-2deg" : "-10deg" },
         { scale: "1", rotate: "0deg" },
       ],
       1300,
@@ -34,7 +36,7 @@ export function installReveals() {
     svg.querySelectorAll(":scope > path").forEach((line, i) => {
       play(
         line,
-        [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }],
+        [{ strokeDashoffset: detail ? 0.32 : 1 }, { strokeDashoffset: 0 }],
         1150,
         140 + i * 12,
       );
@@ -43,8 +45,8 @@ export function installReveals() {
       play(
         layer,
         [
-          { opacity: 0, translate: "0 -90px" },
-          { opacity: 1, translate: "0 7px", offset: 0.78 },
+          { opacity: detail ? 0.65 : 0, translate: detail ? "0 -18px" : "0 -90px" },
+          { opacity: 1, translate: detail ? "0 2px" : "0 7px", offset: 0.78 },
           { opacity: 1, translate: "0 0" },
         ],
         930,
@@ -55,7 +57,11 @@ export function installReveals() {
       play(
         ring,
         [
-          { opacity: 0, rotate: "-65deg", scale: ".55" },
+          {
+            opacity: detail ? 0.7 : 0,
+            rotate: detail ? "-14deg" : "-65deg",
+            scale: detail ? ".95" : ".55",
+          },
           { opacity: 1, rotate: "0deg", scale: "1" },
         ],
         1050,
@@ -116,8 +122,13 @@ export function installReveals() {
       "section:not(.home) > h2, .feature, .art, .case, .timeline-item, .workflow-intro, .workflow ol, .skill-grid article, .about-content, .proof-card, .chapter, .credits, .contact-panel, .contact form, .footer-main",
     )
     .forEach((el) => {
-      // Never animate content that was already painted during page load.
-      if (reduced.matches || el.getBoundingClientRect().top < innerHeight) return;
+      if (reduced.matches) return;
+      if (el.matches(".story .art")) {
+        pending.add(el);
+        observer.observe(el);
+        return;
+      }
+      if (el.getBoundingClientRect().top < innerHeight) return;
       pending.add(el);
       el.classList.add("awaiting-reveal");
       observer.observe(el);

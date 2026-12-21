@@ -730,8 +730,7 @@ footer {
   }
 }
 .story-link,
-.back,
-.next {
+.back {
   display: inline-flex;
   align-items: center;
   gap: 12px;
@@ -744,8 +743,7 @@ footer {
   transition: transform 0.25s;
   font-size: 21px;
 }
-.back:hover,
-.next:hover {
+.back:hover {
   text-decoration: underline;
 }
 .story {
@@ -799,14 +797,52 @@ footer {
   font-size: 14px;
   color: var(--muted);
 }
-.next {
-  display: flex;
-  justify-content: space-between;
-  padding-top: 30px;
+.project-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   border-top: 1px solid var(--line);
+  margin-top: 32px;
+  padding-top: 24px;
 }
-.next strong {
-  font-size: clamp(18px, 3vw, 33px);
+.project-nav a {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 10px 8px 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 650;
+}
+.project-nav [rel="next"] {
+  text-align: right;
+  border-left: 1px solid var(--line);
+  padding-inline: 10px 0;
+}
+.project-nav strong {
+  font-size: clamp(17px, 3vw, 33px);
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  color: var(--text);
+  transition: color .25s ease;
+}
+.project-nav [aria-hidden] {
+  display: inline-block;
+  color: var(--blue);
+  transition: transform .3s ease;
+}
+.project-nav a:is(:hover, :focus-visible) strong {
+  color: var(--blue);
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .project-nav [rel="prev"]:hover [aria-hidden] {
+    transform: translateX(-4px);
+  }
+  .project-nav [rel="next"]:hover [aria-hidden] {
+    transform: translateX(4px);
+  }
+  .story .art:hover svg {
+    transform: scale(1.045) rotate(-1.5deg);
+  }
 }
 @media (max-width: 760px) {
   .story-top,

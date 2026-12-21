@@ -109,6 +109,7 @@ function Art({ i }: { i: number }) {
 }
 export function CaseStudy({ index }: { index: number }) {
   const project = projects[index],
+    previous = projects[(index + projects.length - 1) % projects.length],
     next = projects[(index + 1) % projects.length];
   return (
     <section className={"story f" + index}>
@@ -148,9 +149,16 @@ export function CaseStudy({ index }: { index: number }) {
         Professional work at {project.owner}. This page describes my
         contribution to the team.
       </p>
-      <a className="next" href={projectURL(next.slug)}>
-        Next project <strong>{next.title} →</strong>
-      </a>
+      <nav className="project-nav" aria-label="Project navigation">
+        <a rel="prev" href={projectURL(previous.slug)}>
+          <span><span aria-hidden="true">←</span> Previous</span>
+          <strong>{previous.title}</strong>
+        </a>
+        <a rel="next" href={projectURL(next.slug)}>
+          <span>Next <span aria-hidden="true">→</span></span>
+          <strong>{next.title}</strong>
+        </a>
+      </nav>
     </section>
   );
 }
