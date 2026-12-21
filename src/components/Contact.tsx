@@ -22,8 +22,8 @@ function Contact() {
           Let’s <span>talk.</span>
         </h2>
         <p>
-          Hiring for a product team or working on a challenge in healthcare or
-          applied AI? Tell me what you’re building.
+          Hiring a software engineer or looking for help with a product? Tell me
+          what you’re building and where you need a hand.
         </p>
         <div className="contact-links">
           <a href="mailto:asrrajput123ajit@gmail.com">

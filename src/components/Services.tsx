@@ -1,8 +1,23 @@
 const groups = [
   [
+    "System architecture",
+    "Requirements and system design",
+    "I map user workflows to data models, API contracts and service boundaries.",
+  ],
+  [
+    "Testing",
+    "Automated and acceptance tests",
+    "I turn requirements into test cases and add regression checks when I fix a defect.",
+  ],
+  [
+    "CI/CD",
+    "GitHub Actions, Docker, AWS",
+    "I automate builds and deployments, verify releases and monitor production.",
+  ],
+  [
     "Frontend",
     "React, TypeScript, Next.js",
-    "Bilingual clinical interfaces and patient scheduling",
+    "Accessible, responsive interfaces and multilingual workflows",
   ],
   [
     "Backend",
@@ -12,7 +27,7 @@ const groups = [
   [
     "Applied AI",
     "Amazon Bedrock, PrivateGPT, OCR",
-    "Clinical notes, private document chat and data extraction",
+    "Document analysis, private document chat and data extraction",
   ],
   [
     "Infrastructure",

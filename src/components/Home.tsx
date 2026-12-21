@@ -14,11 +14,10 @@ export default function Home() {
           <br />
           <span>Rajput.</span>
         </h1>
-        <p className="role">Full-Stack Software Engineer</p>
+        <p className="role">Software Engineer</p>
         <p className="lead">
-          I build healthcare and enterprise software. I take products from the
-          first conversation with users through architecture, launch and
-          production support.
+          I take software from requirements to production. I design the architecture,
+          write and test the code, automate deployments and support what I ship.
         </p>
         <div className="actions">
           <a className="btn" href="#portfolio">

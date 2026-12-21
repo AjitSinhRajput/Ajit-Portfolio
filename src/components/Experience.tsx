@@ -9,8 +9,8 @@ const roles = [
       "I joined Evolvic part-time in November 2025, continued through a co-op from January to April 2026 and became a permanent software engineer in May 2026. I lead development of Louna AI from requirements and architecture to production support.",
     highlights: [
       "I shape technical plans for Patient7 and coordinate delivery with product, design and QA.",
-      "I support client demonstrations, acceptance testing and production releases for healthcare software.",
-      "I work across full-stack development, AI integration, subscription products and cloud operations.",
+      "I work with QA on acceptance tests, automate deployments through CI/CD and investigate issues after release.",
+      "On healthcare projects, I follow HIPAA privacy and security requirements and SOC 2 controls when designing access permissions and handling sensitive data.",
     ],
   },
   {

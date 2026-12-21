@@ -6,7 +6,7 @@ export const projects = [
     owner: "Evolvic",
     type: "Clinical documentation",
     period: "2025 to present",
-    role: "Full-stack software engineer",
+    role: "Software Engineer",
     description:
       "I lead full-stack development for Evolvic’s AI documentation product, from defining the work with product and design to supporting clinicians after release.",
     headline: "Taking responsibility for a product after it ships.",
@@ -32,7 +32,7 @@ export const projects = [
     owner: "Evolvic",
     type: "Electronic medical records",
     period: "2026 to present",
-    role: "Software engineer, architecture and delivery",
+    role: "Software Engineer",
     description:
       "I shape the architecture and delivery of Evolvic’s electronic medical records software, working across clinical and administrative needs with product, design and QA.",
     headline: "Designing for the people who run a clinic.",
@@ -57,7 +57,7 @@ export const projects = [
     owner: "Eonian Software Solutions",
     type: "Business applications",
     period: "2024",
-    role: "Software engineer",
+    role: "Software Engineer",
     description:
       "I helped deliver a CRM used by more than 500 people. Automation across approvals, reporting and expenses reduced manual operational effort by about 30%.",
     headline: "Connecting business software to everyday work.",

@@ -21,7 +21,7 @@ function About() {
         <div className="proof-card">
           <span>Current Role</span>
           <strong>Software Engineer at Evolvic</strong>
-          <p>Full-stack engineering for healthcare products.</p>
+          <p>Architecture, development and production support for Louna AI and Patient7.</p>
         </div>
         <div className="proof-card">
           <span>Education</span>

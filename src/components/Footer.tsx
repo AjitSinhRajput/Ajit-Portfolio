@@ -10,7 +10,7 @@ export default function Footer() {
             Ajitsinh Rajput<span>.</span>
           </a>
           <p>
-            Full-Stack Software Engineer
+            Software Engineer
             <br />
             London, Ontario, Canada
           </p>
