@@ -112,8 +112,8 @@ export function CaseStudy({ index }: { index: number }) {
     next = projects[(index + 1) % projects.length];
   return (
     <section className={"story f" + index}>
-      <a className="back" href={assetPath("#portfolio")}>
-        ← Selected work
+      <a className="back" href={assetPath("#work-" + project.slug)}>
+        ← Back to selected work
       </a>
       <div className="story-top">
         <div>

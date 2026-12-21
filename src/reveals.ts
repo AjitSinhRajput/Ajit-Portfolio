@@ -86,7 +86,8 @@ export function installReveals() {
         if (el.matches(".art")) {
           revealArt(el);
         } else if (el.matches(".case, .workflow ol")) {
-          Array.from(el.children).forEach((child, i) =>
+          // A transformed link row would confine the card link to that row.
+          el.querySelectorAll(":scope > :not(.case-links)").forEach((child, i) =>
             lift(child, 70 + i * 100),
           );
         } else if (el.matches(".feature")) {
