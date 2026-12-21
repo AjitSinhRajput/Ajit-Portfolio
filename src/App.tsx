@@ -3,23 +3,32 @@ import Home from "./components/Home";
 import About from "./components/About";
 import Experience from "./components/Experience";
 import Services from "./components/Services";
-import Portfolio from "./components/Portfolio";
+import Portfolio, { CaseStudy } from "./components/Portfolio";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
-const App: React.FC = () => {
+import { projects } from "./projects";
+const App = ({ slug = "" }: { slug?: string }) => {
+  const index = projects.findIndex((project) => project.slug === slug);
   return (
     <>
       <a className="skip" href="#content">
         Skip to content
       </a>
-      <Header />
+      <Header detail={index >= 0} />
       <main id="content">
-        <Home />
-        <About />
-        <Experience />
-        <Services />
-        <Portfolio />
+        {index >= 0 ? (
+          <CaseStudy index={index} />
+        ) : (
+          <>
+            {" "}
+            <Home />
+            <Portfolio />
+            <Experience />
+            <Services />
+            <About />
+          </>
+        )}
         <Contact />
       </main>
       <Footer />

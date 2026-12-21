@@ -6,7 +6,7 @@ import App from "./App.tsx";
 const root = document.getElementById("root")!;
 const app = (
   <StrictMode>
-    <App />
+    <App slug={root.dataset.project} />
   </StrictMode>
 );
 if (root.hasChildNodes()) hydrateRoot(root, app);
