@@ -116,17 +116,20 @@ const Header = ({ detail }: { detail: boolean }) => {
         aria-label="Ajitsinh Rajput home"
         onClick={closeMenu}
       >
-        <svg
-          viewBox="0 0 56 36"
-          width="46"
-          height="32"
-          fill="currentColor"
-          aria-hidden="true"
-          role="img"
-        >
-          <path d="M1 34 19 2h7L9 34zm14 0 14-25 5 9-9 16zm16 0 5-9 6 9zm-1-32h12c16 0 17 18 7 23l6 9h-9l-9-15h5c7 0 7-10 0-10h-8z" />
-        </svg>
-        <span>Ajitsinh Rajput</span>
+        <span className="wordmark" aria-hidden="true">
+          <span className="given">
+            A<span className="ending">jitsinh</span>
+            <svg viewBox="0 0 56 36" fill="currentColor">
+              <path d="M1 34 19 2h7L9 34zm14 0 14-25 5 9-9 16zm16 0 5-9 6 9z" />
+            </svg>
+          </span>{" "}
+          <span className="family">
+            R<span className="ending">ajput</span>
+            <svg viewBox="30 0 56 36" fill="currentColor">
+              <path d="M30 2h12c16 0 17 18 7 23l6 9h-9l-9-15h5c7 0 7-10 0-10h-8z" />
+            </svg>
+          </span>
+        </span>
       </a>
       <div className="header-right">
         <button

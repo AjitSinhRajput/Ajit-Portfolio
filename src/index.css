@@ -1135,42 +1135,78 @@ main {
   }
 }
 
-/* Both states occupy the same space so navigation stays fixed. */
+/* Reserve the full wordmark width. The R travels over the first name. */
 .logo {
-  display: grid;
-  justify-items: start;
   font-size: clamp(17px, 1.5vw, 20px);
+  --fold: 640ms cubic-bezier(0.57, 0, 0.22, 1);
 }
-.logo > * {
-  grid-area: 1 / 1;
-  transform-origin: left center;
+.wordmark {
+  display: grid;
+  grid-template-columns: max-content;
+  padding-right: 3.25em;
+  position: relative;
   white-space: nowrap;
+}
+.given,
+.family {
+  grid-area: 1 / 1;
+  display: flex;
+  position: relative;
+  transition: color 0.16s linear 0.31s;
+}
+.family {
+  min-width: 0;
+  transform: translateX(calc(100% + 0.22em));
+  left: 0;
   transition:
-    opacity 0.19s ease,
-    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-    clip-path 0.36s ease;
+    transform var(--fold),
+    color 0.16s linear 0.31s;
 }
-.logo span {
-  clip-path: inset(-4px);
-  transition-delay: 0.12s;
+.ending {
+  color: var(--text);
+  clip-path: inset(-5px);
+  transition:
+    clip-path 0.32s ease 0.32s,
+    opacity 0.26s ease 0.33s;
 }
-.logo svg {
+.wordmark svg {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 56px;
+  height: 36px;
+  margin-top: -18px;
+  transform-origin: left center;
+  transform: scale(0.45);
+  color: var(--text);
   opacity: 0;
-  transform: translateX(9px) scale(0.78);
+  pointer-events: none;
+  transition:
+    transform var(--fold),
+    opacity 0.16s linear 0.3s;
 }
-.sticky .logo span {
+.sticky :is(.given, .family) {
+  color: transparent;
+  transition-delay: 0.09s, 0.1s;
+}
+.sticky .given {
+  transition-delay: 0.1s;
+}
+.sticky .family {
+  transform: translateX(24px);
+}
+.sticky .ending {
+  clip-path: inset(-5px 100% -5px 24%);
   opacity: 0;
-  transform: translateX(-5px) scale(0.87);
-  clip-path: inset(-4px 100% -4px -4px);
   transition-delay: 0s;
 }
-.sticky .logo svg {
+.sticky .wordmark svg {
   opacity: 1;
-  transform: none;
-  transition-delay: 0.12s;
+  transform: scale(0.8);
+  transition-delay: 0.07s, 0.08s;
 }
 @media (prefers-reduced-motion: reduce) {
-  .logo > * {
+  .wordmark * {
     transition: none;
   }
 }
