@@ -76,4 +76,31 @@ export const projects = [
       ],
     ],
   },
+  {
+    slug: "beyond-maternity",
+    website: "https://www.beyondmaternity.ca/",
+    independent: true,
+    title: "Beyond Maternity",
+    owner: "Independent project",
+    type: "Maternity services",
+    period: "October 2026",
+    role: "WordPress Developer",
+    description:
+      "I independently developed a French-language WordPress site with Elementor so families could explore newborn care and infant CPR services and request a consultation.",
+    headline: "Helping families find a service and request a call.",
+    sections: [
+      [
+        "WordPress and Elementor",
+        "I turned annotated designs and service descriptions into editable pages. I adjusted heading sizes, image placement and spacing across desktop, tablet and phone layouts so families could read the program details on smaller screens.",
+      ],
+      [
+        "Consultation requests",
+        "The provider wanted to speak with each family before confirming a time. I connected the service pages to a consultation form that sends requests for personal follow-up. After a successful submission, the form clears and shows a confirmation.",
+      ],
+      [
+        "Privacy and data retention",
+        "I added a cookie consent banner and configured the site to ask again after 12 months. I also set up automatic deletion of form submissions after 24 months and updated the French privacy policy to explain how requests are handled.",
+      ],
+    ],
+  },
 ];

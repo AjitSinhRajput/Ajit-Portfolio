@@ -388,7 +388,8 @@ h3 {
   border: 1px solid var(--line);
   scroll-margin-top: 25px;
 }
-.f1 .art {
+.f1 .art,
+.petals.art {
   order: 1;
 }
 .art {
@@ -406,6 +407,10 @@ h3 {
 .f1 .art {
   background: radial-gradient(ellipse at 50% 40%, #17776f, #072728);
   color: #92ffda;
+}
+.art.petals {
+  background: radial-gradient(ellipse at 50% 45%, #ad465b, #591d40 68%, #35142e);
+  color: #ffe6c7;
 }
 .f2 .art {
   background: radial-gradient(
@@ -635,7 +640,8 @@ footer {
   .feature {
     grid-template-columns: 1fr;
   }
-  .f1 .art {
+  .f1 .art,
+  .petals.art {
     order: 0;
   }
   .art svg {

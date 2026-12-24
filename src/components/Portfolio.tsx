@@ -38,6 +38,20 @@ function projectURL(slug: string) {
 }
 
 function Art({ i }: { i: number }) {
+  if (projects[i].independent) {
+    return (
+      <div className="art petals" aria-hidden="true">
+        <svg viewBox="0 0 480 320" fill="none" stroke="currentColor">
+          {Array.from({ length: 36 }, (_, j) => (
+            <ellipse key={j} cx="240" cy="110" rx="47" ry="78"
+              transform={`rotate(${j * 10} 240 160)`}
+              strokeOpacity={0.38 + 0.35 * Math.cos(j * Math.PI / 3)} />
+          ))}
+          <circle cx="240" cy="160" r="16" fill="currentColor" />
+        </svg>
+      </div>
+    );
+  }
   return (
     <div className="art" aria-hidden="true">
       <svg viewBox="0 0 480 320" fill="none">
@@ -130,7 +144,7 @@ export function CaseStudy({ index }: { index: number }) {
       </div>
       <div className="credits">
         <div>
-          Company<strong>{project.owner}</strong>
+          {project.independent ? "Engagement" : "Company"}<strong>{project.owner}</strong>
         </div>
         <div>
           My role<strong>{project.role}</strong>
@@ -146,8 +160,9 @@ export function CaseStudy({ index }: { index: number }) {
         </div>
       ))}
       <p className="credit">
-        Professional work at {project.owner}. This page describes my
-        contribution to the team.
+        {project.independent
+          ? "I handled the WordPress implementation, responsive layouts and final testing independently."
+          : `Professional work at ${project.owner}. This page describes my contribution to the team.`}
       </p>
       <nav className="project-nav" aria-label="Project navigation">
         <a rel="prev" href={projectURL(previous.slug)}>
