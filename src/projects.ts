@@ -78,7 +78,7 @@ export const projects = [
   },
   {
     slug: "beyond-maternity",
-    website: "https://www.beyondmaternity.ca/",
+    website: "https://royl8.sg-host.com/",
     independent: true,
     title: "Beyond Maternity",
     owner: "Independent project",
