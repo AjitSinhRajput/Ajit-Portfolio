@@ -304,7 +304,7 @@ canvas {
   display: block;
   width: 100%;
   aspect-ratio: 1;
-  touch-action: pan-y;
+  touch-action: pinch-zoom;
   cursor: grab;
 }
 canvas:active {
@@ -1485,5 +1485,34 @@ main {
 @media screen and (prefers-reduced-motion: no-preference) {
   .awaiting-reveal:not(:focus-within) {
     opacity: 0;
+  }
+}
+
+.back-to-top {
+  position: fixed;
+  z-index: 4;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  color: white;
+  background: var(--cta);
+  box-shadow: 0 4px 16px #0003;
+}
+.back-to-top:hover {
+  background: #2446ca;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .back-to-top {
+    animation: show-top 150ms ease-out;
+  }
+  @keyframes show-top {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
   }
 }

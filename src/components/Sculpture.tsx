@@ -5,6 +5,8 @@ import { useEffect, useRef, useState } from "react";
 export default function Sculpture() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const turn = useRef(0);
+  // Rotate in screen space so drag direction stays consistent even upside down.
+  const orientation = useRef([[1, 0, 0], [0, 1, 0], [0, 0, 1]]);
   const [paused, pause] = useState(false);
   const rotate = useRef(() => {});
   useEffect(() => {
@@ -16,8 +18,9 @@ export default function Sculpture() {
       visible = true,
       previous = 0,
       yaw = turn.current,
-      drag = false,
-      last = 0;
+      pointer: number | null = null,
+      lastX = 0,
+      lastY = 0;
     const { sin, cos, PI } = Math;
     const samples = Array.from({ length: 360 }, (_, i) => {
       const a = (2 * PI * i) / 360;
@@ -37,10 +40,14 @@ export default function Sculpture() {
         const u = x * cos(angle) + z * sin(angle),
           v = z * cos(angle) - x * sin(angle);
         const w = y * cos(tilt) - v * sin(tilt);
+        const a = u * cos(spin) - w * sin(spin);
+        const b = u * sin(spin) + w * cos(spin);
+        const d = y * sin(tilt) + v * cos(tilt);
+        const [rx, ry, rz] = orientation.current;
         return {
-          x: u * cos(spin) - w * sin(spin),
-          y: u * sin(spin) + w * cos(spin),
-          z: y * sin(tilt) + v * cos(tilt),
+          x: rx[0] * a + rx[1] * b + rx[2] * d,
+          y: ry[0] * a + ry[1] * b + ry[2] * d,
+          z: rz[0] * a + rz[1] * b + rz[2] * d,
         };
       });
       const left = Math.min(...pts.map((p) => p.x)),
@@ -97,7 +104,7 @@ export default function Sculpture() {
           : Math.min(1, window.scrollY / innerHeight) * 2.1);
       if (now - previous >= 16 || !previous) {
         previous = now;
-        yaw += (dest - yaw) * (media.matches || drag ? 1 : 0.28);
+        yaw += (dest - yaw) * (media.matches || pointer !== null ? 1 : 0.28);
         if (Math.abs(dest - yaw) < 0.004) yaw = dest;
         draw();
       }
@@ -138,19 +145,30 @@ export default function Sculpture() {
     });
     intersection.observe(el);
     function start(e: PointerEvent) {
-      drag = true;
-      last = e.clientX;
+      if (pointer !== null || !e.isPrimary || e.button !== 0) return;
+      pointer = e.pointerId;
+      lastX = e.clientX;
+      lastY = e.clientY;
       el!.setPointerCapture(e.pointerId);
     }
     function move(e: PointerEvent) {
-      if (drag) {
-        turn.current += (e.clientX - last) * 0.017;
-        last = e.clientX;
-        refresh();
+      if (pointer !== e.pointerId) return;
+      const speed = 2 * PI / Math.max(320, el!.clientWidth);
+      const dx = (e.clientX - lastX) * speed;
+      const dy = (e.clientY - lastY) * speed;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      const [x, y, z] = orientation.current;
+      for (let i = 0; i < 3; i++) {
+        const depth = z[i] * cos(dx) - x[i] * sin(dx);
+        x[i] = x[i] * cos(dx) + z[i] * sin(dx);
+        z[i] = depth * cos(dy) - y[i] * sin(dy);
+        y[i] = y[i] * cos(dy) + depth * sin(dy);
       }
+      refresh();
     }
-    function end() {
-      drag = false;
+    function end(e: PointerEvent) {
+      if (pointer === e.pointerId) pointer = null;
     }
     el.addEventListener("pointerdown", start);
     el.addEventListener("pointermove", move);
