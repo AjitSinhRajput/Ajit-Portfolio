@@ -59,7 +59,8 @@ textarea {
   color: inherit;
   font: inherit;
 }
-button,
+a[href],
+button:enabled,
 summary {
   cursor: pointer;
 }
@@ -971,25 +972,6 @@ footer a:hover {
   }
   .footer-bottom {
     font-size: 12px;
-  }
-}
-@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
-  body {
-    cursor:
-      url("./pointer.svg") 7 7,
-      auto;
-  }
-  a,
-  button:not(:disabled),
-  summary {
-    cursor:
-      url("./pointer-link.svg") 7 7,
-      pointer;
-  }
-  input,
-  textarea,
-  [contenteditable] {
-    cursor: text;
   }
 }
 .case-links {
