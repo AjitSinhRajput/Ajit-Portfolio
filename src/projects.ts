@@ -8,16 +8,16 @@ export const projects = [
     period: "2025 to present",
     role: "Software Engineer",
     description:
-      "I lead full-stack development for Evolvic’s AI documentation product, from defining the work with product and design to supporting clinicians after release.",
-    headline: "Taking responsibility for a product after it ships.",
+      "I lead full-stack development of Louna AI, an AI-assisted documentation tool for Canadian healthcare providers. My work spans clinical workflows, patient privacy and production support.",
+    headline: "Designing AI-assisted documentation for Canadian clinicians.",
     sections: [
       [
         "Product direction",
         "I work with product and design to turn feedback from clinical users into a plan the team can deliver. I help decide what belongs in a release, what needs more validation and how we will know a change is ready.",
       ],
       [
-        "Full-stack delivery",
-        "My scope spans the clinician experience, AI-assisted documentation and the commercial side of a subscription product. I carry requirements across those areas so that account management, onboarding and everyday use feel like parts of the same product.",
+        "Privacy in clinical software",
+        "I work with product and QA to account for patient privacy throughout development. When reviewing a feature, I consider how clinicians use sensitive information and what the team needs to verify before release.",
       ],
       [
         "Release and support",
@@ -34,16 +34,16 @@ export const projects = [
     period: "2026 to present",
     role: "Software Engineer",
     description:
-      "I shape the architecture and delivery of Evolvic’s electronic medical records software, working across clinical and administrative needs with product, design and QA.",
-    headline: "Designing for the people who run a clinic.",
+      "I help design and build Patient7, an electronic medical record system for Canadian healthcare teams. I translate privacy and compliance requirements into software design and acceptance criteria.",
+    headline: "Designing electronic medical records for Canadian clinics.",
     sections: [
       [
         "Understanding the work",
         "Clinical and administrative teams have different priorities. I translate their requirements into a shared scope, identify where responsibilities overlap and work with product colleagues to agree on acceptance criteria.",
       ],
       [
-        "Architecture and planning",
-        "I help set the technical direction, evaluate trade-offs and break a large body of work into releases the team can review. My responsibilities include data modelling, application design and the privacy considerations that come with healthcare software.",
+        "Privacy and compliance",
+        "I consider patient privacy when modelling data and designing access controls. I work with product and QA to define what clinical and administrative users should be able to do and how to test those expectations.",
       ],
       [
         "Bringing the product to users",
