@@ -33,7 +33,7 @@ function About() {
         </div>
         <div className="proof-card">
           <span>Bachelor's Degree</span>
-          <strong>B.E. Computer Engineering | CGPA 8.01 / 10</strong>
+          <strong>Computer Engineering | CGPA 8.01 / 10</strong>
           <p>L.J. Institute of Engineering & Technology, India.</p>
         </div>
       </div>
