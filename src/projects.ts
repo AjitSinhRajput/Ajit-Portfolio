@@ -79,27 +79,27 @@ export const projects = [
   {
     slug: "beyond-maternity",
     website: "https://royl8.sg-host.com/",
-    independent: true,
+    platform: "WordPress · Elementor",
     title: "Beyond Maternity",
-    owner: "Independent project",
+    owner: "Beyond Maternity",
     type: "Maternity services",
     period: "October 2026",
     role: "WordPress Developer",
     description:
-      "I independently developed a French-language WordPress site with Elementor so families could explore newborn care and infant CPR services and request a consultation.",
-    headline: "Helping families find a service and request a call.",
+      "I customized Beyond Maternity’s WordPress site with Elementor, refining the mobile layouts and making it easier for families to request a consultation.",
+    headline: "From exploring services to requesting a consultation.",
     sections: [
       [
-        "WordPress and Elementor",
-        "I turned annotated designs and service descriptions into editable pages. I adjusted heading sizes, image placement and spacing across desktop, tablet and phone layouts so families could read the program details on smaller screens.",
+        "Responsive layouts",
+        "I adjusted headings, spacing and image placement in Elementor so families could browse newborn care and infant CPR services on phones, tablets and desktops.",
       ],
       [
-        "Consultation requests",
-        "The provider wanted to speak with each family before confirming a time. I connected the service pages to a consultation form that sends requests for personal follow-up. After a successful submission, the form clears and shows a confirmation.",
+        "Consultation form",
+        "I connected service pages to the consultation form and updated what happens after submission. The form clears and displays a confirmation so visitors know their request went through.",
       ],
       [
-        "Privacy and data retention",
-        "I added a cookie consent banner and configured the site to ask again after 12 months. I also set up automatic deletion of form submissions after 24 months and updated the French privacy policy to explain how requests are handled.",
+        "Privacy settings",
+        "I configured cookie consent and automatic deletion of older form submissions, then updated the French privacy policy to reflect those settings.",
       ],
     ],
   },

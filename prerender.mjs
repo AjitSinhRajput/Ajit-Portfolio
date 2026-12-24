@@ -33,7 +33,7 @@ for (const project of [null, ...projects]) {
   if (project) {
     const url = base + path;
     urls.push(url);
-    const title = project.title + (project.independent ? " | WordPress and Elementor" : " at " + project.owner) + " | Ajitsinh Rajput";
+    const title = project.title + (project.platform ? " | WordPress and Elementor" : " at " + project.owner) + " | Ajitsinh Rajput";
     const schema = {
       "@context": "https://schema.org",
       "@type": "Article",
@@ -41,7 +41,7 @@ for (const project of [null, ...projects]) {
       description: project.description,
       url,
       author: { "@type": "Person", name: "Ajitsinh Rajput", url: base },
-      about: { "@type": "Organization", name: project.independent ? project.title : project.owner },
+      about: { "@type": "Organization", name: project.owner },
     };
     page = page
       .replace(/<title>.*?<\/title>/, "<title>" + escape(title) + "</title>")

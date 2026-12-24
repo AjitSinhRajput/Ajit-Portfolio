@@ -38,7 +38,7 @@ function projectURL(slug: string) {
 }
 
 function Art({ i }: { i: number }) {
-  if (projects[i].independent) {
+  if (projects[i].slug === "beyond-maternity") {
     return (
       <div className="art petals" aria-hidden="true">
         <svg viewBox="0 0 480 320" fill="none" stroke="currentColor">
@@ -133,7 +133,7 @@ export function CaseStudy({ index }: { index: number }) {
       <div className="story-top">
         <div>
           <p className="eyebrow">
-            {project.owner} / {project.period}
+            {project.platform ?? project.owner} / {project.period}
           </p>
           <h1>{project.title}</h1>
           <p className="role">{project.headline}</p>
@@ -144,7 +144,7 @@ export function CaseStudy({ index }: { index: number }) {
       </div>
       <div className="credits">
         <div>
-          {project.independent ? "Engagement" : "Company"}<strong>{project.owner}</strong>
+          {project.platform ? "Technology" : "Company"}<strong>{project.platform ?? project.owner}</strong>
         </div>
         <div>
           My role<strong>{project.role}</strong>
@@ -159,11 +159,11 @@ export function CaseStudy({ index }: { index: number }) {
           <p>{body}</p>
         </div>
       ))}
-      <p className="credit">
-        {project.independent
-          ? "I handled the WordPress implementation, responsive layouts and final testing independently."
-          : `Professional work at ${project.owner}. This page describes my contribution to the team.`}
-      </p>
+      {!project.platform && (
+        <p className="credit">
+          Professional work at {project.owner}. This page describes my contribution to the team.
+        </p>
+      )}
       <nav className="project-nav" aria-label="Project navigation">
         <a rel="prev" href={projectURL(previous.slug)}>
           <span><span aria-hidden="true">←</span> Previous</span>
@@ -220,7 +220,7 @@ function Portfolio() {
           <Art i={i} />
           <div className="case">
             <p className="eyebrow">
-              0{i + 1} / {project.owner}
+              0{i + 1} / {project.platform ?? project.owner}
             </p>
             <h3>{project.title}</h3>
             <p>{project.description}</p>
