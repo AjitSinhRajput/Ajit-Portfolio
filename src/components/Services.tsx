@@ -48,16 +48,16 @@ const groups = [
 
 const workflow = [
   [
-    "Sandboxing",
-    "I isolate experiments and run changes in controlled environments so I can test an idea before it reaches shared code.",
+    "Planning and development",
+    "Claude Code is my main tool for planning features, writing code and debugging. I build reusable skills for recurring workflows and use Codex for focused changes and tests.",
   ],
   [
-    "Agent harnesses",
-    "I set up the context, permissions and checks an agent needs to work within a defined scope. I use test results to decide whether a change is ready for review.",
+    "Agent orchestration and sandboxing",
+    "I split work into tasks, define what each agent can access and run experiments in isolation. I check how the changes work together before merging them.",
   ],
   [
-    "Agent orchestration",
-    "I split work into focused tasks, sequence the dependencies and bring the results together. I review the combined changes and run tests before release.",
+    "Everyday work and code review",
+    "I use ChatGPT to clarify requirements, compare approaches and draft documentation. For a second review, I ask it to challenge assumptions and flag edge cases I may have missed.",
   ],
 ];
 export default function Services() {
@@ -70,12 +70,12 @@ export default function Services() {
       <article className="workflow">
         <div className="workflow-intro">
           <p className="eyebrow">Daily workflow</p>
-          <h3>Engineering with Claude Code</h3>
+          <h3>AI-assisted engineering</h3>
           <p>
-            I use Claude Code every day to plan changes, debug issues and test
-            implementations. I build reusable skills for recurring workflows
-            and choose which tools each agent can use. I review the code and
-            take responsibility for what ships.
+            I choose tools based on the work, from planning a feature to
+            reviewing a pull request. I use Claude Code, OpenAI Codex and
+            ChatGPT regularly, with occasional use of Google Antigravity.
+            I review the code, run tests and decide what ships.
           </p>
         </div>
         <ol>
